@@ -37,6 +37,10 @@ type WarehouseWindow = Window & {
   __warehouseInitialPageRendered?: boolean;
 };
 
+type WarehouseParentWindow = Window & {
+  __VIETCASA_WAREHOUSE_SAVE__?: (jsonStr: string) => Promise<Record<string, unknown>>;
+};
+
 /** Runs inside the warehouse iframe and sends the unchanged JSON to its parent. */
 export function bootstrapWarehouseSync() {
   const frameWindow = window as WarehouseWindow;
@@ -102,6 +106,14 @@ export function bootstrapWarehouseSync() {
     }).format(new Date());
   }
 
+  function errorMessage(error: unknown, fallback: string) {
+    if (error instanceof Error) return error.message;
+    if (error && typeof error === "object" && "message" in error && typeof error.message === "string") {
+      return error.message;
+    }
+    return fallback;
+  }
+
   async function sha256Hex(json: string) {
     const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(json));
     return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
@@ -144,7 +156,7 @@ export function bootstrapWarehouseSync() {
     try {
       window.parent.postMessage(
         { type: "warehouse-sync-status", status, detail },
-        window.location.origin,
+        "*",
       );
     } catch {
       // The parent displays the same status in the warehouse toolbar.
@@ -166,11 +178,11 @@ export function bootstrapWarehouseSync() {
         timeout,
       });
       try {
-        window.parent.postMessage({ type, requestId, ...payload }, window.location.origin);
+        window.parent.postMessage({ type, requestId, ...payload }, "*");
       } catch (error) {
         window.clearTimeout(timeout);
         pendingRequests.delete(requestId);
-        reject(new Error(error instanceof Error ? error.message : "Không thể gửi gói dữ liệu kho qua postMessage."));
+        reject(new Error(errorMessage(error, "Không thể gửi gói dữ liệu kho qua postMessage.")));
       }
     });
   }
@@ -237,15 +249,33 @@ export function bootstrapWarehouseSync() {
     const byteLength = new TextEncoder().encode(json).byteLength;
     const sha256 = await sha256Hex(json);
     setStatus("syncing", `Đang lưu ${formatBytes(byteLength)} lên Supabase...`);
-    const response = await requestParent("warehouse-save-request", "warehouse-save-result", {
-      json,
-      byteLength,
-      sha256,
-    });
-    if (response.ok !== true) {
-      throw new Error(typeof response.error === "string" ? response.error : "Supabase không xác nhận đã lưu dữ liệu kho.");
+    let directSave: WarehouseParentWindow["__VIETCASA_WAREHOUSE_SAVE__"];
+    let parentAccessible = false;
+    try {
+      directSave = (window.parent as WarehouseParentWindow).__VIETCASA_WAREHOUSE_SAVE__;
+      parentAccessible = true;
+    } catch {
+      // Access to parent properties is blocked for a cross-origin frame.
     }
-    if (response.byteLength !== byteLength || response.sha256 !== sha256) {
+    let response: Record<string, unknown>;
+    if (typeof directSave === "function") {
+      response = await directSave(json);
+    } else if (parentAccessible) {
+      throw new Error("The warehouse save handler is unavailable in the parent window.");
+    } else {
+      response = await requestParent("warehouse-save-request", "warehouse-save-result", {
+        json,
+        byteLength,
+        sha256,
+      });
+    }
+    if (response["ok"] !== true) {
+      throw new Error(typeof response["error"] === "string" ? response["error"] : "Supabase không xác nhận đã lưu dữ liệu kho.");
+    }
+    if (
+      (response["byteLength"] !== undefined && response["byteLength"] !== byteLength)
+      || (response["sha256"] !== undefined && response["sha256"] !== sha256)
+    ) {
       throw new Error("Dữ liệu lưu trên Supabase không khớp với JSON đã gửi; bản lưu chưa được xác nhận.");
     }
     latestSaveBytes = byteLength;
@@ -336,7 +366,7 @@ export function bootstrapWarehouseSync() {
   }
 
   window.addEventListener("message", (event: MessageEvent) => {
-    if (event.source !== window.parent || event.origin !== window.location.origin || !isRecord(event.data)) return;
+    if (event.source !== window.parent || !isRecord(event.data)) return;
     if (typeof event.data.requestId !== "string") return;
     const pending = pendingRequests.get(event.data.requestId);
     if (!pending) return;

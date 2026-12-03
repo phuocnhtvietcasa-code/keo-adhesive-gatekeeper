@@ -28,6 +28,12 @@ type StorageErrorLike = {
   statusCode?: string | number;
 };
 
+type WarehouseSaveResult = { ok: true } | { ok: false; error: string };
+
+type WarehouseSaveWindow = Window & {
+  __VIETCASA_WAREHOUSE_SAVE__?: (jsonStr: string) => Promise<WarehouseSaveResult>;
+};
+
 export const Route = createFileRoute("/_authenticated/kho")({
   head: () => ({
     meta: [
@@ -119,10 +125,10 @@ async function writeAndVerifyWarehouseJson(payload: WarehousePayload): Promise<W
   const storage = supabase.storage.from(WAREHOUSE_BUCKET);
   const { error } = await storage.upload(
     WAREHOUSE_OBJECT,
-    new Blob([payload.json], { type: "application/json;charset=utf-8" }),
-    { cacheControl: "0", contentType: "application/json", upsert: true },
+    new Blob([payload.json], { type: "application/json" }),
+    { upsert: true, contentType: "application/json" },
   );
-  if (error) throw new Error(storageFailure("lưu dữ liệu kho", error));
+  if (error) throw error;
 
   let savedJson: string;
   try {
@@ -130,7 +136,7 @@ async function writeAndVerifyWarehouseJson(payload: WarehousePayload): Promise<W
     if (verifyError) throw verifyError;
     savedJson = new TextDecoder("utf-8", { fatal: true }).decode(await data.arrayBuffer());
   } catch (error) {
-    throw new Error(`Supabase đã nhận yêu cầu nhưng không xác minh được bản lưu. ${storageFailure("đọc lại dữ liệu", error)}`);
+    throw error;
   }
 
   const savedPayload = await createPayload(savedJson);
@@ -140,6 +146,24 @@ async function writeAndVerifyWarehouseJson(payload: WarehousePayload): Promise<W
     );
   }
   return savedPayload;
+}
+
+function errorMessage(error: unknown) {
+  if (error instanceof Error) return error.message;
+  if (error && typeof error === "object" && "message" in error && typeof error.message === "string") {
+    return error.message;
+  }
+  return String(error);
+}
+
+export async function saveWarehouseJsonToStorage(jsonStr: string): Promise<WarehouseSaveResult> {
+  try {
+    const payload = await createPayload(jsonStr);
+    await writeAndVerifyWarehouseJson(payload);
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, error: errorMessage(error) };
+  }
 }
 
 function KhoPage() {
@@ -188,11 +212,36 @@ function KhoPage() {
     let active = true;
     let saveQueue: Promise<void> = Promise.resolve();
 
-    const replyToFrame = (target: Window, targetOrigin: string, message: Record<string, unknown>) => {
+    const enqueueSave = (save: () => Promise<void>) => {
+      const job = saveQueue.then(save);
+      saveQueue = job.catch(() => undefined);
+      return job;
+    };
+
+    const saveDirectlyToSupabase = async (jsonStr: string): Promise<WarehouseSaveResult> => {
       try {
-        target.postMessage(message, targetOrigin);
+        if (!cloudReadyRef.current) throw new Error("Chưa tải được dữ liệu gốc từ Supabase; bản ghi bị chặn.");
+        await enqueueSave(async () => {
+          const result = await saveWarehouseJsonToStorage(jsonStr);
+          if (!result.ok) throw new Error(result.error);
+        });
+        if (active) setWarehouseError("");
+        return { ok: true };
       } catch (error) {
-        setWarehouseError(error instanceof Error ? error.message : "Không thể phản hồi ứng dụng kho.");
+        const message = errorMessage(error);
+        if (active) setWarehouseError(message);
+        return { ok: false, error: message };
+      }
+    };
+
+    const warehouseWindow = window as WarehouseSaveWindow;
+    warehouseWindow.__VIETCASA_WAREHOUSE_SAVE__ = saveDirectlyToSupabase;
+
+    const replyToFrame = (target: Window, message: Record<string, unknown>) => {
+      try {
+        target.postMessage(message, "*");
+      } catch (error) {
+        setWarehouseError(errorMessage(error));
       }
     };
 
@@ -229,7 +278,7 @@ function KhoPage() {
       reply: (response: Record<string, unknown>) => void,
     ) => {
       const requestId = typeof message.requestId === "string" ? message.requestId : "";
-      const job = saveQueue.then(async () => {
+      void enqueueSave(async () => {
         try {
           if (!cloudReadyRef.current) throw new Error("Chưa tải được dữ liệu gốc từ Supabase; bản ghi bị chặn.");
           const payload = await validateIncomingPayload(message);
@@ -243,19 +292,16 @@ function KhoPage() {
             sha256: savedPayload.sha256,
           });
         } catch (error) {
-          const messageText = error instanceof Error
-            ? error.message
-            : storageFailure("lưu dữ liệu kho", error);
+          const messageText = errorMessage(error);
           if (active) setWarehouseError(messageText);
           reply({ type: "warehouse-save-result", requestId, ok: false, error: messageText });
         }
       });
-      saveQueue = job;
     };
 
     const onMessage = (event: MessageEvent) => {
       const frameWindow = iframeRef.current?.contentWindow;
-      if (!frameWindow || event.source !== frameWindow || event.origin !== window.location.origin) return;
+      if (!frameWindow || event.source !== frameWindow) return;
       if (!event.data || typeof event.data !== "object") return;
       const message = event.data as Record<string, unknown>;
       if (message.type === "warehouse-sync-status") {
@@ -266,7 +312,7 @@ function KhoPage() {
         }
       } else if (message.type === "warehouse-load-request") {
         if (typeof message.requestId !== "string" || !message.requestId) return;
-        const reply = (response: Record<string, unknown>) => replyToFrame(frameWindow, event.origin, response);
+        const reply = (response: Record<string, unknown>) => replyToFrame(frameWindow, response);
         reply({
           type: "warehouse-request-ack",
           requestId: message.requestId,
@@ -276,7 +322,7 @@ function KhoPage() {
         void loadFromSupabase(message, reply);
       } else if (message.type === "warehouse-save-request") {
         if (typeof message.requestId !== "string" || !message.requestId) return;
-        const reply = (response: Record<string, unknown>) => replyToFrame(frameWindow, event.origin, response);
+        const reply = (response: Record<string, unknown>) => replyToFrame(frameWindow, response);
         reply({
           type: "warehouse-request-ack",
           requestId: message.requestId,
@@ -290,6 +336,9 @@ function KhoPage() {
     window.addEventListener("message", onMessage);
     return () => {
       active = false;
+      if (warehouseWindow.__VIETCASA_WAREHOUSE_SAVE__ === saveDirectlyToSupabase) {
+        delete warehouseWindow.__VIETCASA_WAREHOUSE_SAVE__;
+      }
       window.removeEventListener("message", onMessage);
     };
   }, []);
