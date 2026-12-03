@@ -449,10 +449,10 @@ export function bootstrapWarehouseSync() {
   void requestHydration();
 }
 
-export function wrapWarehouseHtml(source: string) {
+export function wrapWarehouseHtml(source: string, baseHref: string) {
   let wrapped = source.replace(
     /<head([^>]*)>/i,
-    '<head$1><base href="/kho-app.html"><script>window.__warehouseRemoteHydrationRequired=true;</script>',
+    `<head$1><base href="${baseHref}"><script>window.__warehouseRemoteHydrationRequired=true;</script>`,
   );
   const bridgeScript = `<script>(${bootstrapWarehouseSync.toString()})();</script>`;
   wrapped = wrapped.replace(/<\/body>/i, `${bridgeScript}</body>`);

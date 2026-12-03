@@ -184,7 +184,7 @@ function KhoPage() {
       .then((source) => {
         if (active) {
           setFrameError("");
-          setFrameHtml(wrapWarehouseHtml(source));
+          setFrameHtml(wrapWarehouseHtml(source, `${window.location.origin}/`));
         }
       })
       .catch((error: unknown) => {
