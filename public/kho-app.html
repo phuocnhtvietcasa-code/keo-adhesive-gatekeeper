@@ -11,9 +11,9 @@
 <meta name="apple-mobile-web-app-title" content="Kho Vietcasa">
 <meta name="format-detection" content="telephone=no">
 <title>Quản Lý Kho Xuất Nhập Tồn - Vietcasa</title>
-<meta name="description" content="Hệ thống quản lý kho xuất nhập tồn Webond Vietcasa tích hợp tự động lưu mã hóa và đồng bộ dữ liệu thời gian thực qua GitHub Cloud &amp; Server khi mở trên máy khác hoặc nhấn F5.">
+<meta name="description" content="Hệ thống quản lý kho xuất nhập tồn Webond Vietcasa tích hợp tự động lưu mã hóa và đồng bộ dữ liệu thời gian thực qua Supabase khi mở trên máy khác hoặc nhấn F5.">
 <meta property="og:title" content="Quản Lý Kho Xuất Nhập Tồn - Vietcasa">
-<meta property="og:description" content="Hệ thống quản lý kho xuất nhập tồn Webond Vietcasa tích hợp tự động lưu mã hóa và đồng bộ dữ liệu thời gian thực qua GitHub Cloud &amp; Server khi mở trên máy khác hoặc nhấn F5.">
+<meta property="og:description" content="Hệ thống quản lý kho xuất nhập tồn Webond Vietcasa tích hợp tự động lưu mã hóa và đồng bộ dữ liệu thời gian thực qua Supabase khi mở trên máy khác hoặc nhấn F5.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -340,190 +340,7 @@ td.amt{font-weight:700;text-align:right;white-space:nowrap}
 .kpi-grid input{width:100%}
 @media (max-width:1280px){.rv-kpis{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.rv-2,.rv-kpis,.kpi-grid{grid-template-columns:1fr}}
-/* ===== DASHBOARD MỚI ===== */
-.hero{position:relative;overflow:hidden;border-radius:20px;padding:26px 28px;margin-bottom:18px;color:#fff;
-  background:radial-gradient(circle at 88% -25%,rgba(236,72,153,.45),transparent 45%),radial-gradient(circle at 0% 130%,rgba(56,189,248,.35),transparent 42%),linear-gradient(135deg,#1e1b4b 0%,#3730a3 52%,#8b5cf6 100%);
-  box-shadow:0 18px 40px rgba(67,56,202,.28);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.35fr) 190px;gap:28px;align-items:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 20%,#000);mask-image:linear-gradient(90deg,transparent 20%,#000)}
-.hero>*{position:relative;z-index:1}
-.h-k{font-size:11.5px;letter-spacing:1.4px;font-weight:700;color:#c7c2ff}
-.h-v{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1.15;margin:6px 0 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.h-v small{font-size:20px;font-weight:700;color:#e0dcff}
-.h-sub{font-size:13px;color:#e0dcff;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.hero .pill.pu{background:rgba(34,197,139,.2);color:#7ef0c0}
-.hero .pill.pd{background:rgba(255,107,125,.2);color:#ffadb6}
-.hero .pill.na{background:rgba(255,255,255,.12);color:#e0dcff}
-.h-stats{display:flex;gap:26px;margin:20px 0}
-.h-stats b{display:block;font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
-.h-stats span{font-size:12px;color:#c7c2ff}
-.h-act{display:flex;gap:10px;flex-wrap:wrap}
-.hbtn{border:0;border-radius:10px;padding:9px 15px;font-weight:700;cursor:pointer;background:#fff;color:#1e1b4b;font-size:13px;transition:.15s}
-.hbtn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.2)}
-.hbtn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
-.h-chart{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 16px 8px;backdrop-filter:blur(4px)}
-.h-ct{font-size:12px;color:#c7c2ff;font-weight:600;display:flex;justify-content:space-between;margin-bottom:6px}
-.h-ct b{color:#fff}
-.h-ring{text-align:center}
-.h-ring svg{width:150px;height:150px;display:block;margin:0 auto}
-.h-ring b{display:block;font-size:14px;margin-top:8px}
-.h-ring span{font-size:12px;color:#c7c2ff}
-.ring-a{animation:ring 1.3s cubic-bezier(.2,.8,.2,1) both}
-@keyframes ring{from{stroke-dasharray:0 400}}
-.kc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
-.kc{padding:16px 18px 0;overflow:hidden;transition:.2s}
-.kc:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(16,24,40,.1)}
-.kc-h{display:flex;align-items:center;gap:10px}
-.kc-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--cb);color:var(--c);flex-shrink:0}
-.kc-ic svg{width:19px;height:19px}
-.kc-l{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.pill{flex-shrink:0;margin-left:auto;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap}
-.pill.pu{background:var(--inbg);color:var(--in)}
-.pill.pd{background:var(--dangerbg);color:var(--danger)}
-.pill.na{background:#eef1f6;color:var(--muted)}
-.kc-v{font-size:25px;font-weight:800;letter-spacing:-.5px;margin:12px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.kc-v small{font-size:14px;color:var(--muted);font-weight:700}
-.kc-s{font-size:12px;color:var(--muted)}
-.spk{display:block;width:calc(100% + 36px);margin:10px -18px 0;height:46px}
-.msum{display:flex;gap:30px;flex-wrap:wrap;margin:0 0 8px}
-.msum small{display:block;font-size:12px;color:var(--muted)}
-.msum b{font-size:17px;font-variant-numeric:tabular-nums}
-.chart .bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
-@keyframes grow{from{transform:scaleY(0)}}
-.pline,.spk-l{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s .3s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.chart .hl{pointer-events:none}
-.medal{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0}
-.tico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
-.tico svg{width:18px;height:18px}
-.tico.in{background:var(--inbg);color:var(--in)}
-.tico.out{background:var(--outbg);color:var(--out)}
-.cnt-b{background:var(--dangerbg);color:var(--danger);font-size:11.5px;font-weight:700;border-radius:20px;padding:2px 9px}
-.cnt-b:empty{display:none}
-#recent .meta small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.li.click{cursor:pointer;border-radius:10px;margin:0 -8px;padding-left:8px;padding-right:8px}
-.li.click:hover{background:#f6f8fc}
-@media (prefers-reduced-motion:reduce){.chart .bar,.ring-a{animation:none}.pline,.spk-l{animation:none;stroke-dashoffset:0}}
-@media (max-width:1280px){.hero{grid-template-columns:1fr 1fr}.h-ring{display:none}.kc-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.hero{grid-template-columns:1fr;padding:22px}.kc-grid{grid-template-columns:1fr}.h-v{font-size:30px}}
-
-
-
-/* Revenue uses the inventory dashboard's overview, metric cards and motion. */
-:root{--rv-profit:#8b5cf6;--rv-profit-bg:#f1ebff;--rv-growth:#0ea5b7;--rv-growth-bg:#e3f7fa}
-#page-revenue .rv-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
-#page-revenue .grid-a{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-#page-revenue .rv-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-#page-revenue .grid-a>.card,#page-revenue .hero>*{min-width:0}
-#page-revenue .card-h{flex-wrap:wrap}
-#page-revenue .kc-h{flex-wrap:wrap}
-#page-revenue .kc-l{white-space:normal;flex:1}
-#page-revenue .kc-v{white-space:normal;overflow-wrap:anywhere;letter-spacing:0}
-#page-revenue .kc-s{min-height:36px}
-#page-revenue .h-v{white-space:normal;overflow-wrap:anywhere;letter-spacing:0}
-#page-revenue .h-chart .spk{width:100%;height:150px;margin:8px 0 0}
-#page-revenue .h-ring{display:block}
-#rCost,#rKpiBox{overflow-x:auto}
-#rCost .rv-tbl{min-width:440px}
-#page-revenue .toolbar .seg{flex-wrap:wrap}
-#page-revenue .toolbar .pick{flex-wrap:wrap;max-width:100%}
-#page-revenue .toolbar .chip{white-space:normal}
-#page-revenue .rv-hb span{min-width:0}
-.app:has(#page-revenue.show) .top{flex-wrap:wrap}
-.app:has(#page-revenue.show) .top>div:not(.right){min-width:0;flex:1}
-.app:has(#page-revenue.show) .top .right{flex-wrap:wrap;max-width:100%;gap:8px}
-@media(max-width:980px){.app:has(#page-revenue.show) .top .right{width:100%;margin-left:0}.app:has(#page-revenue.show) .sync-bar{min-width:0;max-width:100%;flex-wrap:wrap}.app:has(#page-revenue.show) .sync-bar .sync-now{flex-shrink:0}.app:has(#page-revenue.show) .sync-bar button{max-width:100%}}
-#page-revenue .rv-hb .rv-bar i{transition:width .7s ease}
-#page-revenue .h-ring circle.ring-a{stroke:var(--in)}
-@media(max-width:1280px){#page-revenue .rv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#page-revenue .rv-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#page-revenue .h-ring{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:16px}#page-revenue .h-ring svg{width:110px;height:110px;margin:0}}
-@media(max-width:980px){#page-revenue .grid-a,#page-revenue .rv-2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){#page-revenue .rv-kpis,#page-revenue .rv-hero{grid-template-columns:minmax(0,1fr)}#page-revenue .card-h .r{margin-left:0}#page-revenue .h-stats{gap:18px}#page-revenue .toolbar>.inp{max-width:100%}}
-@media(prefers-reduced-motion:reduce){#page-revenue .rv-hb .rv-bar i{transition:none}}
-
-/* ===== BÁO CÁO XNT ===== */
-.rdate{display:flex;align-items:center;gap:6px}
-.rdate span{color:var(--muted);font-size:13px}
-.rhero{position:relative;overflow:hidden;border-radius:20px;padding:22px 24px;margin-bottom:18px;color:#fff;
-  background:radial-gradient(circle at 92% -25%,rgba(236,72,153,.45),transparent 45%),radial-gradient(circle at 0% 130%,rgba(56,189,248,.35),transparent 42%),linear-gradient(135deg,#1e1b4b 0%,#3730a3 52%,#8b5cf6 100%);
-  box-shadow:0 18px 40px rgba(67,56,202,.28);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.rhero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);mask-image:linear-gradient(90deg,transparent 30%,#000)}
-.rhero>*{position:relative;z-index:1}
-.rh-t{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.rh-t small{font-size:11.5px;letter-spacing:1.4px;color:#c7c2ff;font-weight:700}
-.rh-t h2{font-size:21px;font-weight:800;margin-top:2px}
-.rh-t .chip{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}
-.flow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr;gap:6px;align-items:stretch}
-.fb{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px}
-.fb small{font-size:12px;color:#c7c2ff;font-weight:600;display:flex;align-items:center;gap:6px}
-.fb small svg{width:15px;height:15px}
-.fb .q{font-size:27px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums;line-height:1.2}
-.fb .q em{font-style:normal;font-size:12px;color:#c7c2ff;font-weight:600;margin-left:4px}
-.fb .v{font-size:13px;color:#e0dcff;margin-top:2px}
-.fb .v2{font-size:11.5px;color:#c7c2ff;margin-top:2px}
-.fb.in{background:rgba(16,185,129,.16);border-color:rgba(110,231,183,.45)}
-.fb.out{background:rgba(249,115,22,.16);border-color:rgba(253,186,116,.5)}
-.fb.end{background:#fff;color:#1e1b4b;border-color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.18)}
-.fb.end small,.fb.end .q em,.fb.end .v2{color:#6b7488}
-.fb.end .v{color:#4f46e5;font-weight:700}
-.op{display:grid;place-items:center;font-size:26px;font-weight:800;color:#c7c2ff}
-.rh-m{display:flex;gap:30px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}
-.rh-m b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
-.rh-m span{font-size:12px;color:#c7c2ff}
-.rgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
-.cb{padding:9px 0;border-bottom:1px dashed #eef1f6}
-.cb:last-child{border:0}
-.cb-h{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
-.cb-h b{font-weight:700}
-.cb-h span{color:var(--muted);font-size:12px}
-.cb-r{display:grid;grid-template-columns:42px 1fr 92px;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-top:3px}
-.cb-r .bar{height:9px;background:#f1f3f8;border-radius:6px;overflow:hidden}
-.cb-r .bar i{display:block;height:100%;border-radius:6px;transform-origin:left;animation:wgrow .9s cubic-bezier(.2,.8,.2,1) both}
-.cb-r b{text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
-@keyframes wgrow{from{transform:scaleX(0)}}
-table.xnt th{position:static}
-table.xnt thead tr:first-child th.g{text-align:center;color:#fff;letter-spacing:.6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-table.xnt th.g0{background:#64748b}table.xnt th.gi{background:#16a36a}table.xnt th.go{background:#f0663a}table.xnt th.gc{background:#4f46e5}
-table.xnt thead tr:nth-child(2) th{font-size:10.5px;text-align:right;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-table.xnt th.s0{background:#f1f5f9}table.xnt th.si{background:#e5f7ef;color:#12804f}table.xnt th.so{background:#fdeee8;color:#d9531f}table.xnt th.sc{background:#eef0ff;color:#4f46e5}
-table.xnt td{padding:9px 8px}
-table.xnt .pcell{min-width:210px}
-.sdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
-.sdot.ok{background:#16a36a}.sdot.low{background:#e6a100}.sdot.zero{background:#e0384a}
-.sleg{display:flex;gap:16px;font-size:12px;color:var(--muted);padding:10px 16px 0}
-.sleg span{display:flex;align-items:center}
-table.xnt td.ci{color:#12804f}table.xnt td.co{color:#d9531f}
-table.xnt td.cc{background:#f8f7ff;font-weight:700}
-table.xnt td.bl{border-left:1px solid #e8ebf2}
-table.xnt tfoot td{font-size:13px}
-@media (prefers-reduced-motion:reduce){.cb-r .bar i{animation:none}}
-@media (max-width:1100px){.flow{grid-template-columns:1fr 1fr;gap:10px}.op{display:none}.rgrid{grid-template-columns:1fr}}
-@media print{.rhero{box-shadow:none}.fb .q{font-size:22px}}
-
-/* ===== MẪU IN PHIẾU ===== */
-#printArea{display:none}
-@media print{
-  body.pdoc .app,body.pdoc #toasts,body.pdoc .ov,body.pdoc #tip{display:none!important}
-  body.pdoc #printArea{display:block}
-}
-.vt{font-family:"Times New Roman",Times,serif;color:#000;font-size:14px;line-height:1.5;padding:4px 6px}
-.vt .hd{display:flex;justify-content:space-between;gap:20px}
-.vt .hd .r{text-align:center;font-size:13px}
-.vt h2{text-align:center;font-size:21px;margin:18px 0 0;letter-spacing:.5px}
-.vt .dt{text-align:center;font-style:italic}
-.vt .so{text-align:center;margin-bottom:12px}
-.vt .ln{margin:2px 0}
-.vt table{width:100%;border-collapse:collapse;margin:10px 0 8px}
-.vt th,.vt td{border:1px solid #000;padding:5px 6px;font-size:13.5px;color:#000;background:none!important;text-transform:none;letter-spacing:0;position:static;font-weight:400;white-space:normal}
-.vt th{text-align:center;font-weight:700}
-.vt td.n{text-align:right;white-space:nowrap}
-.vt td.c{text-align:center}
-.vt tfoot td{font-weight:700;border-top:1px solid #000}
-.vt .sdate{text-align:right;font-style:italic;margin-top:12px;padding-right:10px}
-.vt .sign{display:grid;grid-template-columns:repeat(var(--n),1fr);text-align:center;margin-top:4px;padding-bottom:90px}
-.vt .sign b{display:block}
-.vt .sign i{font-size:12.5px}
-
-
-/* ===== ĐỒNG BỘ GITHUB & ĐÁM MÂY ĐA THIẾT BỊ ===== */
+/* Supabase sync status */
 .sync-bar{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 6px 4px 10px;font-size:12.5px}
 .sync-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;display:inline-block}
 .sync-dot.ok{background:var(--in);box-shadow:0 0 0 3px var(--inbg)}
@@ -533,24 +350,10 @@ table.xnt tfoot td{font-size:13px}
 .sync-txt{line-height:1.2;white-space:nowrap}
 .sync-txt b{display:block;font-size:12px;color:var(--text)}
 .sync-txt small{font-size:11px;color:var(--muted)}
-.btn.gh{background:#24292f;border-color:#24292f;color:#fff}
-.btn.gh:hover{background:#3b434b}
 .btn.sync-now{padding:7px 10px}
 @keyframes spin360{to{transform:rotate(360deg)}}
 .spin svg{animation:spin360 .8s linear infinite}
-.gh-tabs{display:flex;gap:6px;background:#eef1f6;padding:4px;border-radius:10px;margin-bottom:16px}
-.gh-tabs button{flex:1;border:0;background:none;padding:8px 12px;border-radius:8px;font-weight:700;font-size:13px;color:var(--muted);cursor:pointer;transition:.15s}
-.gh-tabs button.on{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.gh-box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#f8faff;margin-bottom:14px}
-.gh-chk{display:flex;align-items:flex-start;gap:8px;margin:8px 0;font-size:13px;cursor:pointer}
-.gh-chk input{margin-top:3px;width:16px;height:16px;accent-color:var(--accent)}
-.gh-steps{background:#fff8eb;border:1px solid #fde3a7;border-radius:12px;padding:12px 16px;font-size:12.5px;color:#5c4509;margin-top:12px;line-height:1.55}
-.gh-steps b{color:#3b2a00}
-.gh-status-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:12px;margin-bottom:14px;font-size:13px;flex-wrap:wrap}
-.gh-status-banner.connected{background:var(--inbg);color:#0f5132;border:1px solid #a3cfbb}
-.gh-status-banner.unconfigured{background:var(--accent2);color:#1e1b4b;border:1px solid #c7d2fe}
 @media (max-width:1150px){.sync-txt{display:none}.sync-bar{padding:4px}}
-
 /* Revenue trend: scoped presentation only */
 #rTrend{--trend-gross:var(--accent);--trend-net:var(--in);--trend-kpi:var(--danger)}
 .rv-trend-head{display:flex;gap:24px;flex-wrap:wrap;padding:2px 0 16px;border-bottom:1px solid var(--line)}
@@ -657,13 +460,10 @@ body{-webkit-tap-highlight-color:transparent;overflow-x:hidden}
         <button class="btn in noprint" onclick="go('in')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Nhập</button>
         <button class="btn out noprint" onclick="go('out')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"></path></svg>Xuất</button>
         <div class="sync-bar noprint">
-          <span class="sync-dot ok" id="syncDot"></span>
-          <div class="sync-txt" id="syncTxt"><b>Đồng bộ Đám mây</b><small>Nhấn F5 tự cập nhật</small></div>
-          <button class="btn sm sync-now" id="syncNowBtn" title="Kiểm tra &amp; tải dữ liệu kho mới nhất từ GitHub / Máy chủ ngay lập tức (như nhấn F5)" onclick="CloudSync.pullLatest({manual:true})">
+          <span class="sync-dot syncing" id="syncDot"></span>
+          <div class="sync-txt" id="syncTxt"><b>Đang tải dữ liệu kho...</b><small>Nguồn dữ liệu: Supabase</small></div>
+          <button class="btn sm sync-now" id="syncNowBtn" title="Thử tải hoặc lưu lại dữ liệu trên Supabase" onclick="CloudSync.retry()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
-          </button>
-          <button class="btn sm gh" id="ghSyncBtn" title="Cấu hình tự động lưu dữ liệu lên GitHub để máy khác mở lên và nhấn F5 tự cập nhật" onclick="openGitHubModal()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>Cài đặt GitHub
           </button>
         </div>
         <div class="savebox noprint">
@@ -776,8 +576,8 @@ body{-webkit-tap-highlight-color:transparent;overflow-x:hidden}
         <div class="set-grid">
           <div class="card"><div class="set-ic" style="background:#e7eaf2;color:#1e1b4b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"></path><path d="M17 21v-8H7v8M7 3v5h8"></path></svg></div>
             <h4>Lưu vào file</h4><p>Ghi toàn bộ dữ liệu hiện tại vào chính file .html này. Lần sau mở file là thấy dữ liệu mới nhất. Phím tắt: Ctrl + S.</p><button class="btn save" onclick="saveToFile()">Lưu vào file</button> <button class="btn sm" onclick="forgetFile()" title="Chọn lại file để ghi đè">Chọn lại file</button></div>
-          <div class="card" style="border-color:#c7d2fe;background:#f8faff"><div class="set-ic" style="background:#24292f;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg></div>
-            <h4>Đồng bộ tự động trên GitHub</h4><p>Tự động lưu dữ liệu lên GitHub khi thao tác để khi mở link trên máy tính/điện thoại khác và nhấn F5 sẽ tự cập nhật dữ liệu mới nhất.</p><button class="btn gh" onclick="openGitHubModal()">Cấu hình GitHub</button> <button class="btn sm" onclick="CloudSync.pullLatest({manual:true,forcePull:true})">Làm mới (F5)</button></div>
+          <div class="card" style="border-color:#c7d2fe;background:#f8faff"><div class="set-ic" style="background:#e0e7ff;color:#3730a3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg></div>
+            <h4>Lưu dữ liệu trên Supabase</h4><p>Dữ liệu kho được tải và lưu tập trung trên Supabase. Trạng thái đồng bộ và lỗi lưu sẽ hiển thị ở thanh phía trên.</p><button class="btn sm" onclick="CloudSync.retry()">Thử kết nối lại</button></div>
           <div class="card"><div class="set-ic" style="background:var(--accent2);color:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"></path></svg></div>
             <h4>Sao lưu dữ liệu</h4><p>Tải toàn bộ sản phẩm, hình ảnh và phiếu nhập xuất về một file .json để cất giữ riêng.</p><button class="btn pri" onclick="backup()">Tải file sao lưu</button></div>
           <div class="card"><div class="set-ic" style="background:var(--inbg);color:var(--in)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9M7 14l5-5 5 5M4 3h16"></path></svg></div>
@@ -837,11 +637,10 @@ const TODAY=new Date(), TODAYS=ymd(TODAY);
 const PALETTE=['#4f46e5','#16a36a','#f0663a','#8b5cf6','#e6a100','#0ea5b7','#e0384a','#64748b'];
 
 /* =========================================================
-   CÔNG NGHỆ MÃ HÓA & TỰ ĐỘNG LƯU TRỮ TRÌNH DUYỆT (GITHUB / WEB / OFFLINE)
-   - Lưu trữ tự động 2 tầng: IndexedDB (dung lượng không giới hạn, hỗ trợ hình ảnh & nghìn phiếu) + LocalStorage (khởi động 0ms)
-   - Tự động mã hóa bảo mật dữ liệu sản phẩm, phiếu nhập xuất, khách hàng trước khi lưu
-   - Tự động đồng bộ và nạp khi mở lại trên GitHub mà không cần tải/nhập file JSON thủ công
-   - Vẫn giữ đầy đủ tính năng tải file HTML hoặc file JSON dự phòng khi người dùng cần
+   LƯU DỮ LIỆU KHO
+   - Route /kho bỏ qua bộ nhớ trình duyệt và tải nguồn chuẩn từ Supabase.
+   - Khi mở file HTML độc lập, dữ liệu trình duyệt vẫn dùng cho chế độ offline.
+   - Giữ nguyên JSON nhúng và các tính năng sao lưu/xuất dữ liệu.
    ========================================================= */
 const ONLINE=/^https?:$/.test(location.protocol);
 const FILE_NAME='Qu_n_L__Kho_Keo_Webond_Vietcasa.html';
@@ -992,6 +791,9 @@ let DIRTY=false, FROM_DRAFT=false;
 let S=load();
 
 function load(){
+  if(window.__warehouseRemoteHydrationRequired){
+    return valid(EMB) ? EMB : seed();
+  }
   const lsData = Store.lsLoad();
   let candidate = null;
   if(valid(EMB)){
@@ -1010,7 +812,7 @@ function load(){
   return candidate;
 }
 
-// Bất đồng bộ: Sau khi tải trang, tự động đồng bộ IndexedDB nếu có bản mới hơn
+// Chế độ mở file độc lập dùng IndexedDB; route /kho luôn chờ dữ liệu từ Supabase.
 (async function syncIndexedDB(){
   try {
     const idbData = await Store.idbLoad();
@@ -1025,6 +827,7 @@ function load(){
 })();
 
 function persist(d){
+  if(window.__warehouseRemoteHydrationRequired) return true;
   Store.lsSave(d);
   Store.idbSave(d);
   return true;
@@ -1032,661 +835,32 @@ function persist(d){
 
 
 /* =========================================================
-   HỆ THỐNG ĐỒNG BỘ TỰ ĐỘNG ĐA THIẾT BỊ (GITHUB CLOUD & SERVER API)
-   - Giải quyết triệt để vấn đề mở link trên máy khách khác hoặc nhấn F5:
-     1) Tự động đẩy dữ liệu mới nhất lên GitHub Repo (kho-data.json / index.html) hoặc GitHub Gist & Server ngay khi lưu.
-     2) Khi máy khác mở link hoặc nhấn F5: tự động tải bản mới nhất (bỏ qua cache trình duyệt & CDN) và cập nhật ngay lập tức.
-     3) Mã hóa bảo mật Token (WV_ENC3) để nhúng an toàn vào file HTML mà không bị GitHub quét khóa Token.
+   LƯU DỮ LIỆU TẬP TRUNG TRÊN SUPABASE
+   - JSON kho được gửi nguyên vẹn sang route đã xác thực.
+   - Route xác minh kích thước và mã SHA-256 trước và sau khi lưu.
    ========================================================= */
-function utf8ToBase64(str){
-  const bytes=new TextEncoder().encode(str),chunk=0x8000;let bin='';
-  for(let i=0;i<bytes.length;i+=chunk)bin+=String.fromCharCode(...bytes.subarray(i,i+chunk));
-  return btoa(bin);
-}
-function base64ToUtf8(b64){
-  const bin=atob(String(b64||'').replace(/\s+/g,'')),bytes=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  return new TextDecoder().decode(bytes);
-}
-function parseGhRepoInput(inp){
-  const s=String(inp||'').trim().replace(/\/+$/,'');
-  if(!s&&location.hostname.endsWith('.github.io')){
-    const owner=location.hostname.replace(/\.github\.io$/i,'');
-    const repo=location.pathname.split('/').filter(Boolean)[0]||(owner+'.github.io');
-    if(owner&&repo)return {owner,repo};
-  }
-  if(!s)return null;
-  let m=s.match(/^https?:\/\/([a-zA-Z0-9-_\.]+)\.github\.io\/([a-zA-Z0-9-_\.]+)/i);
-  if(m)return {owner:m[1],repo:m[2].replace(/\.git$/i,'')};
-  m=s.match(/github\.com\/([a-zA-Z0-9-_\.]+)\/([a-zA-Z0-9-_\.]+)/i);
-  if(m)return {owner:m[1],repo:m[2].replace(/\.git$/i,'')};
-  m=s.match(/^([a-zA-Z0-9-_\.]+)\/([a-zA-Z0-9-_\.]+)$/);
-  if(m)return {owner:m[1],repo:m[2].replace(/\.git$/i,'')};
-  return null;
-}
-
+/* Supabase persistence is provided by the authenticated parent route. */
 const CloudSync = (() => {
-  const CFG_KEY = 'webond_vietcasa_gh_cfg_v3';
-  const PENDING_KEY = 'webond_vietcasa_pending_sync_v3';
-  let syncTimer = null;
-  let isSyncing = false;
-  let lastSyncTime = 0;
-  let syncState = 'idle'; // 'idle' | 'syncing' | 'ok' | 'err'
-  let syncMsg = 'Tự động lưu & đồng bộ';
-  let serverAvailable = false;
-
-  function defaultConfig() {
-    const autoRepo = parseGhRepoInput('');
-    const curFile = (location.pathname.split('/').pop() || '');
-    return {
-      mode: 'repo',
-      owner: autoRepo ? autoRepo.owner : '',
-      repo: autoRepo ? autoRepo.repo : '',
-      branch: 'main',
-      dataPath: 'kho-data.json',
-      htmlPath: curFile.endsWith('.html') ? curFile : 'index.html',
-      syncHtmlToo: false,
-      gistId: '',
-      tokenEnc: '',
-      autoSync: true,
-      embedConfig: true
-    };
-  }
-
-  function getConfig() {
-    const def = defaultConfig();
-    let localCfg = null;
-    try {
-      const raw = localStorage.getItem(CFG_KEY);
-      if (raw) localCfg = Store.decrypt(raw);
-    } catch (e) {}
-    const embCfg = (S && S.ghSync) || (EMB && EMB.ghSync) || null;
-    const merged = { ...def, ...(embCfg || {}), ...(localCfg || {}) };
-    if (!merged.tokenEnc && embCfg && embCfg.tokenEnc) merged.tokenEnc = embCfg.tokenEnc;
-    if (!merged.owner && embCfg && embCfg.owner) merged.owner = embCfg.owner;
-    if (!merged.repo && embCfg && embCfg.repo) merged.repo = embCfg.repo;
-    if (!merged.gistId && embCfg && embCfg.gistId) merged.gistId = embCfg.gistId;
-    if (!merged.owner && def.owner) {
-      merged.owner = def.owner;
-      merged.repo = def.repo;
-    }
-    return merged;
-  }
-
-  function saveConfig(cfg) {
-    try {
-      localStorage.setItem(CFG_KEY, Store.encrypt(cfg));
-    } catch (e) {}
-    if (cfg.embedConfig) {
-      S.ghSync = { ...cfg };
-    } else if (S.ghSync) {
-      S.ghSync = { ...cfg, tokenEnc: '' };
-    }
-    persist(S);
-    updateUI();
-  }
-
-  function getToken(cfg) {
-    const c = cfg || getConfig();
-    if (!c.tokenEnc) return '';
-    const dec = Store.decrypt(c.tokenEnc);
-    return typeof dec === 'string' ? dec : '';
-  }
-
-  function isGitHubConfigured(cfg) {
-    const c = cfg || getConfig();
-    if (c.mode === 'gist') return Boolean(c.gistId);
-    return Boolean(c.owner && c.repo);
-  }
-
-  function canWriteGitHub(cfg) {
-    const c = cfg || getConfig();
-    return isGitHubConfigured(c) && Boolean(getToken(c));
-  }
-
+  let syncState = 'syncing';
+  let syncMsg = 'Đang tải dữ liệu kho từ Supabase';
   function updateUI(state, msg) {
     if (state) syncState = state;
     if (msg) syncMsg = msg;
-    const dot = $('#syncDot'), txt = $('#syncTxt'), ghBtn = $('#ghSyncBtn'), nowBtn = $('#syncNowBtn');
-    const cfg = getConfig();
-    const ghReady = canWriteGitHub(cfg);
-    const ghReadOnly = !ghReady && isGitHubConfigured(cfg);
-
+    const dot = $('#syncDot'), txt = $('#syncTxt'), nowBtn = $('#syncNowBtn');
     if (nowBtn) nowBtn.classList.toggle('spin', syncState === 'syncing');
-    if (dot) {
-      dot.className = 'sync-dot ' + (syncState === 'syncing' ? 'syncing' : syncState === 'err' ? 'err' : (ghReady || serverAvailable || syncState === 'ok') ? 'ok' : 'idle');
-    }
-    if (txt) {
-      const label = syncState === 'syncing' ? 'Đang đồng bộ...' : ghReady ? ('GitHub: ' + (cfg.mode === 'gist' ? 'Gist' : cfg.owner + '/' + cfg.repo)) : serverAvailable ? 'Đồng bộ Đám mây: BẬT' : ghReadOnly ? ('GitHub (Đọc): ' + cfg.owner + '/' + cfg.repo) : 'Lưu nội bộ (Chưa gắn GitHub)';
-      const sub = lastSyncTime ? ('Cập nhật ' + hm(lastSyncTime)) : (S.updated ? ('Lúc ' + hm(S.updated)) : 'Nhấn F5 tự cập nhật');
-      txt.innerHTML = '<b>' + esc(label) + '</b><small>' + esc(syncState === 'err' ? syncMsg : sub) + '</small>';
-    }
-    if (ghBtn) {
-      ghBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>' + (ghReady ? 'GitHub: Đã kết nối' : 'Cài đặt GitHub');
-    }
+    if (dot) dot.className = 'sync-dot ' + (syncState === 'syncing' ? 'syncing' : syncState === 'error' || syncState === 'err' ? 'err' : 'ok');
+    if (txt) txt.innerHTML = '<b>' + (syncState === 'syncing' ? 'Đang đồng bộ...' : syncState === 'ok' ? 'Đã lưu Supabase' : 'Lỗi lưu Supabase') + '</b><small>' + esc(syncMsg) + '</small>';
   }
-
-  // Đọc dữ liệu từ GitHub Repo (hoạt động cho cả máy có Token và máy khách không có Token nếu repo Public)
-  async function fetchFromGitHubRepo(cfg) {
-    const token = getToken(cfg);
-    const headers = { 'Accept': 'application/vnd.github.v3.raw' };
-    if (token) headers['Authorization'] = 'Bearer ' + token;
-    const pathEnc = cfg.dataPath.split('/').map(encodeURIComponent).join('/');
-    const apiUrl = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/contents/' + pathEnc + '?ref=' + encodeURIComponent(cfg.branch || 'main') + '&t=' + Date.now();
-    const res = await fetch(apiUrl, { headers, cache: 'no-store' });
-    if (res.ok) {
-      const text = await res.text();
-      const parsed = Store.decrypt(text) || JSON.parse(text);
-      if (valid(parsed)) return parsed;
-    }
-    if (res.status === 404) return null;
-    // Fallback sang raw.githubusercontent.com nếu không dùng token và bị giới hạn API
-    if (!token) {
-      const rawUrl = 'https://raw.githubusercontent.com/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/' + encodeURIComponent(cfg.branch || 'main') + '/' + pathEnc + '?t=' + Date.now();
-      const r2 = await fetch(rawUrl, { cache: 'no-store' });
-      if (r2.ok) {
-        const text = await r2.text();
-        const parsed = Store.decrypt(text) || JSON.parse(text);
-        if (valid(parsed)) return parsed;
-      }
-    }
-    throw new Error('HTTP ' + res.status);
-  }
-
-  // Đọc dữ liệu từ GitHub Gist
-  async function fetchFromGitHubGist(cfg) {
-    const token = getToken(cfg);
-    const headers = { 'Accept': 'application/vnd.github+json' };
-    if (token) headers['Authorization'] = 'Bearer ' + token;
-    const res = await fetch('https://api.github.com/gists/' + encodeURIComponent(cfg.gistId) + '?t=' + Date.now(), { headers, cache: 'no-store' });
-    if (!res.ok) throw new Error('Gist HTTP ' + res.status);
-    const gist = await res.json();
-    const file = gist.files && (gist.files['kho-data.json'] || Object.values(gist.files)[0]);
-    if (!file) return null;
-    let content = file.content;
-    if (file.truncated && file.raw_url) {
-      const rawRes = await fetch(file.raw_url + '?t=' + Date.now(), { cache: 'no-store' });
-      content = await rawRes.text();
-    }
-    const parsed = Store.decrypt(content) || JSON.parse(content);
-    return valid(parsed) ? parsed : null;
-  }
-
-  // Lấy SHA hiện tại của 1 file trên GitHub Repo để ghi đè không bị lỗi 409/422
-  async function getRepoFileSha(cfg, filePath, token) {
-    const headers = { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token };
-    const pathEnc = filePath.split('/').map(encodeURIComponent).join('/');
-    const url = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/contents/' + pathEnc + '?ref=' + encodeURIComponent(cfg.branch || 'main') + '&t=' + Date.now();
-    const res = await fetch(url, { headers, cache: 'no-store' });
-    if (res.status === 404) return null;
-    if (res.ok) {
-      const meta = await res.json();
-      if (meta && meta.sha) return meta.sha;
-    }
-    // Fallback cho file > 1MB bằng Git Trees API
-    const treeUrl = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/git/trees/' + encodeURIComponent(cfg.branch || 'main') + '?t=' + Date.now();
-    const tRes = await fetch(treeUrl, { headers, cache: 'no-store' });
-    if (tRes.ok) {
-      const treeData = await tRes.json();
-      const found = (treeData.tree || []).find(item => item.path === filePath);
-      if (found) return found.sha;
-    }
-    return null;
-  }
-
-  async function putRepoFile(cfg, filePath, contentStr, commitMsg) {
-    const token = getToken(cfg);
-    if (!token) throw new Error('Chưa nhập GitHub Token');
-    const sha = await getRepoFileSha(cfg, filePath, token);
-    const pathEnc = filePath.split('/').map(encodeURIComponent).join('/');
-    const url = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/contents/' + pathEnc;
-    const body = {
-      message: commitMsg,
-      content: utf8ToBase64(contentStr),
-      branch: cfg.branch || 'main'
-    };
-    if (sha) body.sha = sha;
-    const res = await fetch(url, {
-      method: 'PUT',
-      headers: {
-        'Accept': 'application/vnd.github+json',
-        'Authorization': 'Bearer ' + token,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(body)
-    });
-    if (!res.ok) {
-      let errText = 'HTTP ' + res.status;
-      try { const j = await res.json(); if (j && j.message) errText = j.message; } catch (e) {}
-      throw new Error(errText);
-    }
-    return await res.json();
-  }
-
-  async function pushToGitHub(dataToPush, forceHtml = false) {
-    const cfg = getConfig();
-    const token = getToken(cfg);
-    if (!token || !isGitHubConfigured(cfg)) return false;
-
-    const payload = { ...dataToPush };
-    if (cfg.embedConfig) {
-      payload.ghSync = { ...cfg };
-    } else {
-      payload.ghSync = { ...cfg, tokenEnc: '' };
-    }
-
-    if (cfg.mode === 'gist') {
-      const res = await fetch('https://api.github.com/gists/' + encodeURIComponent(cfg.gistId), {
-        method: 'PATCH',
-        headers: {
-          'Accept': 'application/vnd.github+json',
-          'Authorization': 'Bearer ' + token,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          description: 'Dữ liệu Quản Lý Kho Xuất Nhập Tồn Vietcasa (Cập nhật ' + hm(payload.updated || Date.now()) + ')',
-          files: {
-            'kho-data.json': { content: JSON.stringify(payload) }
-          }
-        })
-      });
-      if (!res.ok) throw new Error('Gist HTTP ' + res.status);
-      return true;
-    } else {
-      const msg = 'Cập nhật dữ liệu kho (' + hm(payload.updated || Date.now()) + ')';
-      await putRepoFile(cfg, cfg.dataPath || 'kho-data.json', JSON.stringify(payload), msg);
-      if (cfg.syncHtmlToo || forceHtml) {
-        const htmlContent = buildHtml({ ...payload, savedAt: Date.now() });
-        await putRepoFile(cfg, cfg.htmlPath || 'index.html', htmlContent, 'Cập nhật file HTML Quản Lý Kho (' + hm(Date.now()) + ')');
-      }
-      return true;
-    }
-  }
-
-  // Đồng bộ với Server nội bộ (/api/warehouse) nếu đang chạy trên Web Server / Cloud Run
-  async function pullFromServer() {
-    if (!ONLINE) return null;
-    try {
-      const res = await fetch('/api/warehouse?t=' + Date.now(), { cache: 'no-store' });
-      if (res.ok) {
-        const d = await res.json();
-        if (valid(d)) {
-          serverAvailable = true;
-          return d;
-        }
-      }
-    } catch (e) {}
-    return null;
-  }
-
-  async function pushToServer(dataToPush, force = false) {
-    if (!ONLINE) return false;
-    try {
-      const res = await fetch('/api/warehouse' + (force ? '?force=1' : ''), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(dataToPush)
-      });
-      if (res.ok) {
-        serverAvailable = true;
-        const j = await res.json();
-        if (j.status === 'outdated' && valid(j.data)) {
-          applyRemoteState(j.data, 'Máy chủ');
-        }
-        return true;
-      }
-    } catch (e) {}
-    return false;
-  }
-
-  function applyRemoteState(remoteData, sourceLabel) {
-    const localCfg = getConfig();
-    S = { ...remoteData };
-    if (localCfg && (localCfg.tokenEnc || localCfg.owner || localCfg.gistId)) {
-      S.ghSync = { ...(remoteData.ghSync || {}), ...localCfg };
-      if (!S.ghSync.tokenEnc && remoteData.ghSync && remoteData.ghSync.tokenEnc) {
-        S.ghSync.tokenEnc = remoteData.ghSync.tokenEnc;
-      }
-    }
-    persist(S);
-    lastSyncTime = S.updated || Date.now();
-    rerender();
-    refreshChrome();
-    refreshSave();
-    updateUI('ok', 'Đã đồng bộ ' + sourceLabel);
-  }
-
-  // Kéo dữ liệu mới nhất khi mở trang / F5 / bấm nút Làm mới
-  async function pullLatest(opts = {}) {
-    if (isSyncing) return;
-    const cfg = getConfig();
-    const hasGh = isGitHubConfigured(cfg);
-    isSyncing = true;
-    updateUI('syncing', 'Đang kiểm tra dữ liệu mới...');
-
-    try {
-      const [srvData, ghData] = await Promise.all([
-        pullFromServer(),
-        hasGh ? (cfg.mode === 'gist' ? fetchFromGitHubGist(cfg) : fetchFromGitHubRepo(cfg)).catch(err => {
-          console.warn('GitHub pull warning:', err);
-          return null;
-        }) : Promise.resolve(null)
-      ]);
-
-      const candidates = [];
-      if (valid(ghData)) candidates.push({ src: 'GitHub', data: ghData });
-      if (valid(srvData)) candidates.push({ src: 'Đám mây', data: srvData });
-
-      if (!candidates.length) {
-        isSyncing = false;
-        updateUI(serverAvailable || canWriteGitHub(cfg) ? 'ok' : 'idle');
-        if (opts.manual && hasGh && !canWriteGitHub(cfg)) {
-          toast('Chưa có file dữ liệu trên GitHub hoặc cần cấu hình GitHub Token', 'err');
-        } else if (opts.manual) {
-          toast('Đang dùng dữ liệu mới nhất trên máy (' + hm(S.updated || Date.now()) + ')');
-        }
-        return;
-      }
-
-      candidates.sort((a, b) => (b.data.updated || 0) - (a.data.updated || 0));
-      const best = candidates[0];
-      const remoteUpdated = best.data.updated || 0;
-      const localUpdated = S.updated || 0;
-
-      if (opts.forcePull || remoteUpdated > localUpdated) {
-        applyRemoteState(best.data, best.src);
-        if (opts.manual || remoteUpdated > localUpdated) {
-          toast('☁️ Đã cập nhật dữ liệu mới nhất từ ' + best.src + ' (' + best.data.products.length + ' SP, ' + best.data.txns.length + ' dòng giao dịch)');
-        }
-        // Đồng bộ chéo để cả Server và GitHub cùng có bản mới nhất
-        if (best.src === 'GitHub' && serverAvailable) pushToServer(S, true);
-        if (best.src === 'Đám mây' && canWriteGitHub(cfg)) pushToGitHub(S).catch(() => {});
-      } else if (localUpdated > remoteUpdated) {
-        // Máy hiện tại có bản mới hơn -> đẩy lên luôn
-        isSyncing = false;
-        await pushLatest({ manual: opts.manual });
-        return;
-      } else {
-        lastSyncTime = localUpdated || Date.now();
-        updateUI('ok', 'Đã đồng bộ mới nhất');
-        if (opts.manual) toast('✅ Dữ liệu kho đã là bản mới nhất (' + hm(lastSyncTime) + ')');
-      }
-    } catch (err) {
-      updateUI('err', err.message || 'Lỗi kết nối');
-      if (opts.manual) toast('Không thể tải từ GitHub: ' + (err.message || err), 'err');
-    } finally {
-      isSyncing = false;
-    }
-  }
-
-  // Đẩy dữ liệu mới nhất lên GitHub & Server
-  async function pushLatest(opts = {}) {
-    const cfg = getConfig();
-    if (cfg.embedConfig) {
-      S.ghSync = { ...cfg };
-    }
-    persist(S);
-    updateUI('syncing', 'Đang lưu lên đám mây...');
-    isSyncing = true;
-    try {
-      const tasks = [pushToServer(S, Boolean(opts.force))];
-      let pushedGh = false;
-      if (canWriteGitHub(cfg) && (cfg.autoSync || opts.manual || opts.forceHtml)) {
-        tasks.push(pushToGitHub(S, Boolean(opts.forceHtml)).then(() => { pushedGh = true; }));
-      }
-      await Promise.all(tasks);
-      localStorage.removeItem(PENDING_KEY);
-      lastSyncTime = S.updated || Date.now();
-      updateUI('ok', pushedGh ? 'Đã lưu lên GitHub' : 'Đã lưu tự động');
-      if (opts.manual) {
-        toast(pushedGh
-          ? ('☁️ Đã lưu thành công dữ liệu kho lên GitHub' + (opts.forceHtml ? ' (kèm file ' + (cfg.htmlPath || 'index.html') + ')' : '') + '!')
-          : '✅ Đã lưu dữ liệu kho thành công!');
-      }
-      return true;
-    } catch (err) {
-      localStorage.setItem(PENDING_KEY, '1');
-      updateUI('err', 'Chờ đồng bộ lại');
-      if (opts.manual) toast('Lỗi khi đẩy lên GitHub: ' + (err.message || err), 'err');
-      return false;
-    } finally {
-      isSyncing = false;
-    }
-  }
-
-  function schedulePush(force = false) {
-    clearTimeout(syncTimer);
-    syncTimer = setTimeout(() => {
-      pushLatest({ force });
-    }, 450);
-  }
-
-  async function createNewGist(token) {
-    const res = await fetch('https://api.github.com/gists', {
-      method: 'POST',
-      headers: {
-        'Accept': 'application/vnd.github+json',
-        'Authorization': 'Bearer ' + token,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        description: 'Dữ liệu Quản Lý Kho Xuất Nhập Tồn Vietcasa',
-        public: false,
-        files: {
-          'kho-data.json': { content: JSON.stringify(S) }
-        }
-      })
-    });
-    if (!res.ok) {
-      let msg = 'HTTP ' + res.status;
-      try { const j = await res.json(); if (j && j.message) msg = j.message; } catch (e) {}
-      throw new Error(msg);
-    }
-    const data = await res.json();
-    return data.id;
-  }
-
   return {
-    getConfig,
-    saveConfig,
-    getToken,
-    isGitHubConfigured,
-    canWriteGitHub,
     updateUI,
-    pullLatest,
-    pushLatest,
-    schedulePush,
-    createNewGist
+    pullLatest: () => Promise.resolve(false),
+    pushLatest: () => Promise.resolve(false),
+    schedulePush: () => Promise.resolve(false),
+    retry: () => Promise.resolve(false)
   };
 })();
-
-function openGitHubModal() {
-  const cfg = CloudSync.getConfig();
-  const tok = CloudSync.getToken(cfg);
-  const connected = CloudSync.canWriteGitHub(cfg);
-  const repoStr = cfg.owner && cfg.repo ? (cfg.owner + '/' + cfg.repo) : '';
-
-  openModal(`
-    <div class="modal-h">
-      <h3>☁️ Tự Động Lưu &amp; Đồng Bộ Dữ Liệu Trên GitHub (Đa Thiết Bị)</h3>
-      <button class="x" onclick="closeModal()">×</button>
-    </div>
-    <div class="modal-b">
-      <div class="gh-status-banner ${connected ? 'connected' : 'unconfigured'}">
-        <div>
-          <b>${connected ? '🟢 Đang kết nối tự động với GitHub (' + esc(cfg.mode === 'gist' ? 'Gist: ' + cfg.gistId : repoStr) + ')' : '💡 Giải pháp tự động cập nhật khi mở trên máy khác &amp; nhấn F5'}</b>
-          <div style="font-size:12px;margin-top:2px">
-            ${connected
-              ? 'Mọi thao tác thêm/sửa/xóa trên máy này sẽ tự động đẩy lên GitHub. Máy khác mở link hoặc nhấn F5 sẽ nhận ngay dữ liệu mới nhất!'
-              : 'LocalStorage chỉ lưu trên từng máy riêng lẻ. Khi kết nối GitHub bên dưới, dữ liệu sẽ tự động lưu lên đám mây GitHub để mọi máy mở link và F5 đều đồng bộ tức thì.'}
-          </div>
-        </div>
-        ${connected ? '<button class="btn sm in" onclick="CloudSync.pullLatest({manual:true,forcePull:true})">⬇️ Tải bản mới từ GitHub</button>' : ''}
-      </div>
-
-      <div class="gh-tabs" id="ghModeTabs">
-        <button type="button" data-m="repo" class="${cfg.mode !== 'gist' ? 'on' : ''}">📁 Lưu vào GitHub Repository (GitHub Pages)</button>
-        <button type="button" data-m="gist" class="${cfg.mode === 'gist' ? 'on' : ''}">⚡ Lưu vào GitHub Gist (Tự tạo 1-Click)</button>
-      </div>
-
-      <div class="fg">
-        <label class="f">1. Mã kết nối GitHub (Personal Access Token) *</label>
-        <div style="display:flex;gap:8px">
-          <input class="inp" type="password" id="ghTokenInp" value="${esc(tok)}" placeholder="Dán mã ghp_... hoặc github_pat_... vào đây">
-          <button type="button" class="btn sm" onclick="const i=$('#ghTokenInp');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁️ Hiện':'🙈 Ẩn'">👁️ Hiện</button>
-        </div>
-        <small style="color:var(--muted);font-size:11.5px;display:block;margin-top:4px">🔒 Mã Token được <b>mã hóa bảo mật XOR/Base64 (WV_ENC3)</b> trước khi lưu, giúp nhúng vào file HTML đưa lên GitHub mà không bao giờ bị GitHub khóa Token.</small>
-      </div>
-
-      <div id="ghRepoSection" style="display:${cfg.mode === 'gist' ? 'none' : 'block'}">
-        <div class="row2">
-          <div class="fg">
-            <label class="f">2. Tên Repository hoặc dán link GitHub *</label>
-            <div style="display:flex;gap:6px">
-              <input class="inp" id="ghRepoInp" value="${esc(repoStr)}" placeholder="VD: phuocvietcasa/quan-ly-kho">
-              <button type="button" class="btn sm" title="Tự nhận diện nếu đang mở trên *.github.io" onclick="autoFillGhRepo()">Tự nhận diện</button>
-            </div>
-            <small style="color:var(--muted);font-size:11.5px">Có thể gõ <b>tên-nick/tên-repo</b> hoặc dán nguyên link GitHub / GitHub Pages.</small>
-          </div>
-          <div class="fg">
-            <label class="f">Nhánh (Branch) &amp; File dữ liệu</label>
-            <div style="display:grid;grid-template-columns:95px 1fr;gap:6px">
-              <input class="inp" id="ghBranchInp" value="${esc(cfg.branch || 'main')}" placeholder="main">
-              <input class="inp" id="ghDataPathInp" value="${esc(cfg.dataPath || 'kho-data.json')}" placeholder="kho-data.json">
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="ghGistSection" style="display:${cfg.mode === 'gist' ? 'block' : 'none'}">
-        <div class="fg">
-          <label class="f">2. Mã GitHub Gist ID (Hoặc bấm nút Tạo mới tự động)</label>
-          <div style="display:flex;gap:8px">
-            <input class="inp" id="ghGistInp" value="${esc(cfg.gistId || '')}" placeholder="Để trống rồi bấm 'Tạo Gist mới tự động' bên cạnh ->">
-            <button type="button" class="btn pri" onclick="autoCreateGhGist()">✨ Tạo Gist mới tự động</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="gh-box">
-        <div style="font-weight:700;font-size:13px;margin-bottom:6px;color:var(--sb)">⚙️ Chế độ tự động đồng bộ đa thiết bị</div>
-        <label class="gh-chk">
-          <input type="checkbox" id="ghAutoSync" ${cfg.autoSync !== false ? 'checked' : ''}>
-          <span><b>Tự động lưu lên GitHub mỗi khi thay đổi dữ liệu:</b> Bất kỳ máy nào thêm/sửa/xóa sản phẩm hoặc lập phiếu nhập/xuất đều tự động cập nhật lên GitHub, máy khác mở lên và nhấn F5 là thấy ngay dữ liệu mới nhất.</span>
-        </label>
-        <label class="gh-chk">
-          <input type="checkbox" id="ghEmbedCfg" ${cfg.embedConfig !== false ? 'checked' : ''}>
-          <span><b>Nhúng sẵn cấu hình đã mã hóa vào file HTML:</b> Khi bạn tải file HTML (hoặc đẩy thẳng file HTML lên GitHub), các máy tính/điện thoại khác khi vào link GitHub sẽ <b>tự động có sẵn kết nối</b> mà không cần nhập lại Token!</span>
-        </label>
-        <label class="gh-chk" id="ghSyncHtmlWrap" style="display:${cfg.mode === 'gist' ? 'none' : 'flex'}">
-          <input type="checkbox" id="ghSyncHtml" ${cfg.syncHtmlToo ? 'checked' : ''}>
-          <span><b>Tự động cập nhật luôn cả file <code id="ghHtmlNameLbl">${esc(cfg.htmlPath || 'index.html')}</code> trên GitHub:</b> Ngoài file <code>kho-data.json</code> (cập nhật tức thì 0.5 giây khi F5), hệ thống sẽ ghi đè luôn dữ liệu mới vào chính file HTML trên kho GitHub. (Tên file HTML: <input id="ghHtmlPathInp" value="${esc(cfg.htmlPath || 'index.html')}" style="border:1px solid var(--line);border-radius:6px;padding:2px 6px;width:140px;font-size:12px">)</span>
-        </label>
-      </div>
-
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="btn in" onclick="saveAndTestGhSync(false)">💾 Lưu cấu hình &amp; Đồng bộ ngay</button>
-        <button type="button" class="btn pri" id="ghPushHtmlBtn" style="display:${cfg.mode === 'gist' ? 'none' : 'inline-flex'}" onclick="saveAndTestGhSync(true)">🚀 Lưu &amp; Đẩy thẳng file HTML lên GitHub</button>
-        <button type="button" class="btn" onclick="CloudSync.pullLatest({manual:true,forcePull:true})">🔄 Tải dữ liệu mới nhất từ GitHub (F5)</button>
-      </div>
-
-      <div class="gh-steps">
-        <b>📌 Hướng dẫn lấy mã GitHub Token trong 30 giây (Chỉ cần làm 1 lần duy nhất):</b>
-        <ol style="margin:6px 0 0;padding-left:18px">
-          <li>Đăng nhập GitHub, mở: <b>Settings</b> (Cài đặt tài khoản) → kéo xuống cuối cột trái chọn <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Tokens (classic)</b>.</li>
-          <li>Bấm <b>Generate new token (classic)</b> → Đặt tên tùy ý, mục <i>Expiration</i> chọn <b>No expiration</b> (Không hết hạn), tích chọn ô <b>[x] repo</b> và <b>[x] gist</b> → Bấm <b>Generate token</b>.</li>
-          <li>Copy mã <code>ghp_...</code> dán vào ô số 1 ở trên, điền tên Repo (VD: <code>ten-ban/ten-repo</code>) rồi bấm <b>"Lưu &amp; Đẩy thẳng file HTML lên GitHub"</b> là xong! Từ nay mọi máy mở link và nhấn F5 đều tự động cập nhật!</li>
-        </ol>
-      </div>
-    </div>
-    <div class="modal-f">
-      <button class="btn" onclick="closeModal()">Đóng</button>
-    </div>
-  `, 'wide');
-
-  $$('#ghModeTabs button').forEach(b => {
-    b.onclick = () => {
-      $$('#ghModeTabs button').forEach(x => x.classList.toggle('on', x === b));
-      const isGist = b.dataset.m === 'gist';
-      $('#ghRepoSection').style.display = isGist ? 'none' : 'block';
-      $('#ghGistSection').style.display = isGist ? 'block' : 'none';
-      $('#ghSyncHtmlWrap').style.display = isGist ? 'none' : 'flex';
-      $('#ghPushHtmlBtn').style.display = isGist ? 'none' : 'inline-flex';
-    };
-  });
-}
-
-function autoFillGhRepo() {
-  const parsed = parseGhRepoInput($('#ghRepoInp').value) || parseGhRepoInput('');
-  if (parsed) {
-    $('#ghRepoInp').value = parsed.owner + '/' + parsed.repo;
-    toast('Đã nhận diện: ' + parsed.owner + '/' + parsed.repo);
-  } else {
-    toast('Hãy gõ theo cú pháp: tên-tài-khoản/tên-repo (hoặc dán link GitHub của bạn vào ô)', 'err');
-  }
-}
-
-async function autoCreateGhGist() {
-  const tok = $('#ghTokenInp').value.trim();
-  if (!tok) return toast('Bạn hãy dán mã GitHub Token vào ô số 1 trước nhé', 'err');
-  try {
-    toast('Đang tạo kho Gist mới trên GitHub...');
-    const gistId = await CloudSync.createNewGist(tok);
-    $('#ghGistInp').value = gistId;
-    await saveAndTestGhSync(false);
-  } catch (err) {
-    toast('Không tạo được Gist: ' + (err.message || err), 'err');
-  }
-}
-
-function readGhModalConfig() {
-  const modeBtn = $('#ghModeTabs button.on');
-  const mode = modeBtn ? modeBtn.dataset.m : 'repo';
-  const tok = $('#ghTokenInp').value.trim();
-  const rawRepo = $('#ghRepoInp').value.trim();
-  const parsed = parseGhRepoInput(rawRepo);
-  const htmlPath = ($('#ghHtmlPathInp') && $('#ghHtmlPathInp').value.trim()) || 'index.html';
-  return {
-    mode,
-    owner: parsed ? parsed.owner : rawRepo.split('/')[0] || '',
-    repo: parsed ? parsed.repo : rawRepo.split('/')[1] || '',
-    branch: ($('#ghBranchInp').value || 'main').trim(),
-    dataPath: ($('#ghDataPathInp').value || 'kho-data.json').trim().replace(/^\/+/, ''),
-    htmlPath: htmlPath.replace(/^\/+/, ''),
-    syncHtmlToo: $('#ghSyncHtml') ? $('#ghSyncHtml').checked : false,
-    gistId: ($('#ghGistInp').value || '').trim(),
-    tokenEnc: tok ? Store.encrypt(tok) : '',
-    autoSync: $('#ghAutoSync').checked,
-    embedConfig: $('#ghEmbedCfg').checked
-  };
-}
-
-async function saveAndTestGhSync(forceHtml = false) {
-  const cfg = readGhModalConfig();
-  if (cfg.mode === 'repo' && (!cfg.owner || !cfg.repo)) {
-    return toast('Vui lòng nhập Tên Repository theo dạng: tên-nick/tên-repo (hoặc dán link GitHub)', 'err');
-  }
-  if (cfg.mode === 'gist' && !cfg.gistId) {
-    return toast('Vui lòng nhập Gist ID hoặc bấm nút "Tạo Gist mới tự động"', 'err');
-  }
-  CloudSync.saveConfig(cfg);
-  if (!CloudSync.getToken(cfg)) {
-    toast('Đã lưu cấu hình chế độ Đọc từ GitHub. Để tự động ghi dữ liệu lên GitHub, hãy nhập thêm GitHub Token.');
-    await CloudSync.pullLatest({ manual: true });
-    return;
-  }
-  toast(forceHtml ? 'Đang đẩy dữ liệu và cập nhật file HTML trực tiếp lên GitHub...' : 'Đang đồng bộ dữ liệu với GitHub...');
-  const ok = await CloudSync.pushLatest({ manual: true, forceHtml });
-  if (ok) closeModal();
-}
-
-
 function save(opts = {}){
   S.updated = Date.now();
-  const cfg = CloudSync.getConfig();
-  if (cfg.embedConfig) {
-    S.ghSync = { ...cfg };
-  }
   DIRTY = false;
   persist(S);
   refreshChrome();
@@ -1790,9 +964,7 @@ const idbGet=k=>idb('readonly',s=>s.get(k)).catch(()=>null);
 const idbSet=(k,v)=>idb('readwrite',s=>s.put(v,k)).catch(()=>null);
 
 function buildHtml(data){
-  const cfg=CloudSync.getConfig();
   const payload={...data};
-  if(cfg.embedConfig){payload.ghSync={...cfg}}
   const json=JSON.stringify(payload).replace(/</g,'\\u003c');
   const open='<script id="khoData" type="application/json">',close='</scr'+'ipt>';
   let tpl=TEMPLATE
@@ -1815,7 +987,7 @@ async function saveToFile(){
   SAVED_AT=data.savedAt;
   persist(data);
   refreshSave();
-  toast('Đã tải file '+FILE_NAME+' kèm toàn bộ dữ liệu mới nhất. Bạn có thể up trực tiếp lên GitHub hoặc lưu trữ dự phòng.');
+  toast('Đã tải file '+FILE_NAME+' kèm toàn bộ dữ liệu mới nhất. Bạn có thể lưu trữ dự phòng.');
 }
 function done(data){S.updated=data.updated;S.savedAt=data.savedAt;SAVED_AT=data.savedAt;DIRTY=false;persist(S);refreshSave()}
 function refreshSave(){
@@ -1823,11 +995,10 @@ function refreshSave(){
   CloudSync.updateUI();
   if(!st||!bt)return;
   const t=S.updated||SAVED_AT;
-  const ghReady=CloudSync.canWriteGitHub();
   st.className='savest clean';
-  st.innerHTML='<b>'+(ghReady?'☁️ Tự lưu GitHub & Máy':'🟢 Tự lưu Đám mây & Máy')+'</b>'+(t?'lúc '+hm(t):'tự động khi thao tác');
-  bt.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"></path></svg>Tải file HTML`;
-  bt.title='Tải file .html kèm toàn bộ dữ liệu kho & cấu hình đồng bộ GitHub mới nhất về máy (Ctrl + S)';
+  st.innerHTML='<b>☁️ Lưu dữ liệu trên Supabase</b>'+(t?' lúc '+hm(t):' tự động khi thao tác');
+  bt.textContent='Tải file HTML';
+  bt.title='Tải file HTML chứa dữ liệu kho hiện tại để sao lưu (Ctrl + S)';
 }
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveToFile()}});
 
@@ -3193,7 +2364,7 @@ function renderSettings(){
   const c=$('.set-grid .card');
   if(c){
     c.querySelector('h4').textContent='Tải file HTML (kèm toàn bộ dữ liệu)';
-    c.querySelector('p').textContent='Tải file .html hoàn chỉnh đã nhúng toàn bộ dữ liệu kho mới nhất. Dùng để cập nhật mã nguồn lên GitHub hoặc mở dùng offline bất kỳ lúc nào.';
+    c.querySelector('p').textContent='Tải file .html hoàn chỉnh đã nhúng toàn bộ dữ liệu kho mới nhất. Dùng để lưu trữ dự phòng hoặc mở offline bất kỳ lúc nào.';
     c.querySelector('.btn.save').textContent='Tải file HTML';
     const f=c.querySelector('.btn.sm');if(f)f.remove();
   }
@@ -3204,11 +2375,11 @@ function renderSettings(){
   $('#storeInfo').innerHTML=`<b>Dung lượng dữ liệu:</b> ${(size/1024/1024).toFixed(2).replace('.',',')} MB
   <div class="pbar" style="height:8px;margin:10px 0"><i style="width:${Math.min(100,size/5/1024/1024*100)}%;background:var(--accent)"></i></div>
   <div style="margin-top:10px;line-height:1.7;font-size:13px">
-    <div style="color:var(--in);font-weight:700">🟢 Tự động lưu mã hóa &amp; Đồng bộ Đa thiết bị (GitHub / Cloud): ĐANG BẬT</div>
-    <span style="color:var(--muted)">• <b>Đồng bộ máy khách (F5):</b> Khi kết nối GitHub (hoặc chạy trên Server), mọi thay đổi được tự động đẩy lên đám mây. Máy tính/điện thoại khác mở link và nhấn <b>F5</b> sẽ tự động tải dữ liệu kho mới nhất về ngay lập tức.</span><br>
-    <span style="color:var(--muted)">• <b>Công nghệ:</b> IndexedDB + LocalStorage kết hợp mã hóa bảo mật Base64/XOR.</span><br>
-    <span style="color:var(--muted)">• <b>Dành cho GitHub / Web:</b> Mọi thao tác thêm, sửa, xóa, nhập xuất đều được <b>tự động lưu vĩnh viễn trên trình duyệt</b>. Lần sau mở lại trang là có ngay dữ liệu mới nhất mà không cần tải hay nạp file JSON thủ công.</span><br>
-    <span style="color:var(--muted)">• <b>Tải về khi cần:</b> Bấm <b>"Tải file HTML"</b> khi muốn cập nhật file mã nguồn lên GitHub repo, hoặc bấm <b>"Tải file sao lưu"</b> để lưu file .json dự phòng.</span>
+    <div style="color:var(--in);font-weight:700">🟢 Dữ liệu kho được lưu tập trung trên Supabase</div>
+    <span style="color:var(--muted)">• <b>Đồng bộ máy khách (F5):</b> Khi mở kho, ứng dụng tải dữ liệu mới nhất từ Supabase. Mọi thay đổi chỉ được xác nhận sau khi Supabase lưu thành công.</span><br>
+    <span style="color:var(--muted)">• <b>Công nghệ:</b> Supabase Storage; dữ liệu được kiểm tra sau khi lưu.</span><br>
+    <span style="color:var(--muted)">• <b>Dữ liệu trình duyệt:</b> Mọi thao tác thêm, sửa, xóa, nhập xuất được gửi lên Supabase; bộ nhớ trình duyệt không phải nguồn dữ liệu của ứng dụng.</span><br>
+    <span style="color:var(--muted)">• <b>Tải về khi cần:</b> Bấm <b>"Tải file HTML"</b> để sao lưu, hoặc bấm <b>"Tải file sao lưu"</b> để lưu file .json dự phòng.</span>
     ${t?`<div style="color:var(--muted);margin-top:4px">Lần tự lưu gần nhất: <b>${hm(t)}</b> · ${S.products.length} sản phẩm (${nImg} ảnh) · ${fmt(S.txns.length)} giao dịch.</div>`:''}
   </div>`;
 }
@@ -3228,12 +2399,4 @@ if(!window.__warehouseRemoteHydrationRequired){
   refreshChrome();refreshSave();
   go((location.hash||'#dashboard').slice(1));
 }
-// Tự động kéo dữ liệu mới nhất từ GitHub / Máy chủ ngay khi mở trang hoặc nhấn F5
-CloudSync.pullLatest({ manual: false });
-// Tự động kiểm tra dữ liệu mới khi người dùng quay lại tab hoặc kết nối lại mạng
-window.addEventListener('focus', () => CloudSync.pullLatest({ manual: false }));
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') CloudSync.pullLatest({ manual: false }); });
-window.addEventListener('online', () => CloudSync.pushLatest({ manual: false }));
-setInterval(() => { if (document.visibilityState === 'visible') CloudSync.pullLatest({ manual: false }); }, 25000);
-
 </script></body></html>

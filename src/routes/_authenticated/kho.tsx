@@ -1,9 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { TopBar } from "@/components/TopBar";
+import { supabase } from "@/integrations/supabase/client";
 import { wrapWarehouseHtml } from "@/lib/warehouse-sync-bridge";
 
-const OFFLINE_BANNER_MESSAGE = "Mất kết nối Wi-Fi.";
+const WAREHOUSE_BUCKET = "warehouse-data";
+const WAREHOUSE_OBJECT = "warehouse/current.json";
+const OFFLINE_BANNER_MESSAGE = "Mất kết nối Wi-Fi. Thay đổi chưa lưu sẽ được giữ trên màn hình này.";
+
+type WarehouseData = Record<string, unknown> & {
+  products: unknown[];
+  txns: unknown[];
+};
+
+type WarehousePayload = {
+  json: string;
+  byteLength: number;
+  sha256: string;
+};
+
+type StorageErrorLike = {
+  message?: string;
+  statusCode?: string | number;
+};
 
 export const Route = createFileRoute("/_authenticated/kho")({
   head: () => ({
@@ -17,11 +36,109 @@ export const Route = createFileRoute("/_authenticated/kho")({
   component: KhoPage,
 });
 
+function isWarehouseData(value: unknown): value is WarehouseData {
+  return Boolean(
+    value
+      && typeof value === "object"
+      && !Array.isArray(value)
+      && Array.isArray((value as WarehouseData).products)
+      && Array.isArray((value as WarehouseData).txns),
+  );
+}
+
+async function sha256Hex(json: string) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(json));
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function createPayload(json: string): Promise<WarehousePayload> {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(json);
+  } catch {
+    throw new Error("Dữ liệu kho không phải JSON hợp lệ.");
+  }
+  if (!isWarehouseData(parsed)) {
+    throw new Error("JSON kho không đúng cấu trúc hiện tại (products/txns); không ghi đè dữ liệu Supabase.");
+  }
+  return {
+    json,
+    byteLength: new TextEncoder().encode(json).byteLength,
+    sha256: await sha256Hex(json),
+  };
+}
+
+async function validateIncomingPayload(message: Record<string, unknown>): Promise<WarehousePayload> {
+  if (typeof message.json !== "string") throw new Error("Gói JSON kho bị thiếu hoặc không đầy đủ.");
+  const payload = await createPayload(message.json);
+  if (message.byteLength !== payload.byteLength) {
+    throw new Error(`Gói JSON kho bị cắt khi truyền (${payload.byteLength} / ${String(message.byteLength)} byte).`);
+  }
+  if (message.sha256 !== payload.sha256) {
+    throw new Error("Mã kiểm tra JSON không khớp; Supabase chưa nhận bản dữ liệu này.");
+  }
+  return payload;
+}
+
+function storageFailure(action: string, error: unknown) {
+  const detail = error && typeof error === "object" && "message" in error
+    ? String((error as StorageErrorLike).message || "Lỗi không xác định")
+    : error instanceof Error ? error.message : "Lỗi không xác định";
+  if (/bucket not found/i.test(detail)) {
+    return `Không tìm thấy Storage bucket “${WAREHOUSE_BUCKET}”. Hãy tạo bucket này trong Supabase rồi thử lại. Chi tiết: ${detail}`;
+  }
+  if (/row-level security|not authorized|permission denied|unauthorized/i.test(detail)) {
+    return `Supabase từ chối quyền ${action}. Kiểm tra chính sách Storage cho người dùng đã đăng nhập. Chi tiết: ${detail}`;
+  }
+  return `Supabase không thể ${action}. Chi tiết: ${detail}`;
+}
+
+function isMissingWarehouseObject(error: unknown) {
+  if (!error || typeof error !== "object") return false;
+  const storageError = error as StorageErrorLike;
+  return String(storageError.statusCode) === "404" && /object not found/i.test(storageError.message || "");
+}
+
+async function readWarehouseJson() {
+  const { data, error } = await supabase.storage.from(WAREHOUSE_BUCKET).download(WAREHOUSE_OBJECT);
+  if (error) throw error;
+  const bytes = await data.arrayBuffer();
+  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+}
+
+async function writeAndVerifyWarehouseJson(payload: WarehousePayload): Promise<WarehousePayload> {
+  const storage = supabase.storage.from(WAREHOUSE_BUCKET);
+  const { error } = await storage.upload(
+    WAREHOUSE_OBJECT,
+    new Blob([payload.json], { type: "application/json;charset=utf-8" }),
+    { cacheControl: "0", contentType: "application/json", upsert: true },
+  );
+  if (error) throw new Error(storageFailure("lưu dữ liệu kho", error));
+
+  let savedJson: string;
+  try {
+    const { data, error: verifyError } = await storage.download(WAREHOUSE_OBJECT);
+    if (verifyError) throw verifyError;
+    savedJson = new TextDecoder("utf-8", { fatal: true }).decode(await data.arrayBuffer());
+  } catch (error) {
+    throw new Error(`Supabase đã nhận yêu cầu nhưng không xác minh được bản lưu. ${storageFailure("đọc lại dữ liệu", error)}`);
+  }
+
+  const savedPayload = await createPayload(savedJson);
+  if (savedPayload.byteLength !== payload.byteLength || savedPayload.sha256 !== payload.sha256) {
+    throw new Error(
+      `Bản JSON đọc lại từ Supabase không khớp gói đã gửi (${savedPayload.byteLength} / ${payload.byteLength} byte).`,
+    );
+  }
+  return savedPayload;
+}
+
 function KhoPage() {
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const cloudReadyRef = useRef(false);
   const [frameHtml, setFrameHtml] = useState<string | null>(null);
   const [frameError, setFrameError] = useState("");
-  const [githubError, setGithubError] = useState("");
+  const [warehouseError, setWarehouseError] = useState("");
   const [isOnline, setIsOnline] = useState(true);
 
   useEffect(() => {
@@ -59,37 +176,101 @@ function KhoPage() {
   }, []);
 
   useEffect(() => {
-    const requestBridgeStatus = () => {
-      iframeRef.current?.contentWindow?.postMessage(
-        { type: "warehouse-github-sync-handshake" },
-        window.location.origin,
-      );
-    };
-    const onMessage = (event: MessageEvent) => {
-      if (event.source !== iframeRef.current?.contentWindow) return;
-      if (!event.data || event.data.type !== "warehouse-github-sync") return;
-      if (event.data.status === "ok") {
-        setGithubError("");
-      } else if (event.data.status === "error") {
-        setGithubError(typeof event.data.detail === "string" && event.data.detail
-          ? event.data.detail
-          : "Lỗi yêu cầu GitHub.");
+    let active = true;
+    let saveQueue: Promise<void> = Promise.resolve();
+
+    const replyToFrame = (message: Record<string, unknown>) => {
+      try {
+        iframeRef.current?.contentWindow?.postMessage(message, window.location.origin);
+      } catch (error) {
+        setWarehouseError(error instanceof Error ? error.message : "Không thể phản hồi ứng dụng kho.");
       }
     };
+
+    const loadFromSupabase = async (message: Record<string, unknown>) => {
+      const requestId = typeof message.requestId === "string" ? message.requestId : "";
+      try {
+        const fallback = await validateIncomingPayload(message);
+        let payload: WarehousePayload;
+        try {
+          payload = await createPayload(await readWarehouseJson());
+        } catch (error) {
+          if (!isMissingWarehouseObject(error)) throw error;
+          payload = await writeAndVerifyWarehouseJson(fallback);
+        }
+        cloudReadyRef.current = true;
+        if (active) setWarehouseError("");
+        replyToFrame({ type: "warehouse-load-result", requestId, ok: true, ...payload });
+      } catch (error) {
+        const isStorageError = Boolean(error && typeof error === "object" && "statusCode" in error);
+        const messageText = isStorageError
+          ? storageFailure("tải dữ liệu kho", error)
+          : error instanceof Error ? error.message : storageFailure("tải dữ liệu kho", error);
+        cloudReadyRef.current = false;
+        if (active) setWarehouseError(messageText);
+        replyToFrame({ type: "warehouse-load-result", requestId, ok: false, error: messageText });
+      }
+    };
+
+    const saveToSupabase = (message: Record<string, unknown>) => {
+      const requestId = typeof message.requestId === "string" ? message.requestId : "";
+      const job = saveQueue.then(async () => {
+        try {
+          if (!cloudReadyRef.current) throw new Error("Chưa tải được dữ liệu gốc từ Supabase; bản ghi bị chặn.");
+          const payload = await validateIncomingPayload(message);
+          const savedPayload = await writeAndVerifyWarehouseJson(payload);
+          if (active) setWarehouseError("");
+          replyToFrame({
+            type: "warehouse-save-result",
+            requestId,
+            ok: true,
+            byteLength: savedPayload.byteLength,
+            sha256: savedPayload.sha256,
+          });
+        } catch (error) {
+          const messageText = error instanceof Error
+            ? error.message
+            : storageFailure("lưu dữ liệu kho", error);
+          if (active) setWarehouseError(messageText);
+          replyToFrame({ type: "warehouse-save-result", requestId, ok: false, error: messageText });
+        }
+      });
+      saveQueue = job;
+    };
+
+    const onMessage = (event: MessageEvent) => {
+      if (event.source !== iframeRef.current?.contentWindow || event.origin !== window.location.origin) return;
+      if (!event.data || typeof event.data !== "object") return;
+      const message = event.data as Record<string, unknown>;
+      if (message.type === "warehouse-sync-status") {
+        if (message.status === "error") {
+          setWarehouseError(typeof message.detail === "string" ? message.detail : "Lỗi lưu dữ liệu kho lên Supabase.");
+        } else if (message.status === "ok") {
+          setWarehouseError("");
+        }
+      } else if (message.type === "warehouse-load-request") {
+        void loadFromSupabase(message);
+      } else if (message.type === "warehouse-save-request") {
+        saveToSupabase(message);
+      }
+    };
+
     window.addEventListener("message", onMessage);
-    requestBridgeStatus();
-    return () => window.removeEventListener("message", onMessage);
-  }, [frameHtml]);
+    return () => {
+      active = false;
+      window.removeEventListener("message", onMessage);
+    };
+  }, []);
 
   return (
     <div className="flex h-screen flex-col">
       <TopBar />
-      {(!isOnline || githubError) && (
+      {(!isOnline || warehouseError) && (
         <div
           role="alert"
           className="z-20 shrink-0 bg-red-700 px-4 py-3 text-center text-sm font-bold text-white shadow-md sm:text-base"
         >
-          {!isOnline ? OFFLINE_BANNER_MESSAGE : githubError}
+          {warehouseError || OFFLINE_BANNER_MESSAGE}
         </div>
       )}
       <div className="relative min-h-0 flex-1">
@@ -98,12 +279,6 @@ function KhoPage() {
           srcDoc={frameHtml ?? ""}
           title="Quản lý kho"
           className="h-full w-full border-0"
-          onLoad={() => {
-            iframeRef.current?.contentWindow?.postMessage(
-              { type: "warehouse-github-sync-handshake" },
-              window.location.origin,
-            );
-          }}
         />
         {!frameHtml && frameError && (
           <div className="grid h-full place-items-center text-sm text-muted-foreground">
