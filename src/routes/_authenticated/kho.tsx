@@ -21,6 +21,10 @@ type WarehousePayload = {
 
 type StorageErrorLike = {
   message?: string;
+  error?: string;
+  details?: string;
+  hint?: string;
+  status?: string | number;
   statusCode?: string | number;
 };
 
@@ -81,9 +85,14 @@ async function validateIncomingPayload(message: Record<string, unknown>): Promis
 }
 
 function storageFailure(action: string, error: unknown) {
-  const detail = error && typeof error === "object" && "message" in error
-    ? String((error as StorageErrorLike).message || "Lỗi không xác định")
-    : error instanceof Error ? error.message : "Lỗi không xác định";
+  const storageError = error && typeof error === "object" ? error as StorageErrorLike : undefined;
+  const detail = [
+    storageError?.message || (error instanceof Error ? error.message : ""),
+    storageError?.error,
+    storageError?.details,
+    storageError?.hint,
+    storageError?.statusCode ? `status ${storageError.statusCode}` : storageError?.status ? `status ${storageError.status}` : "",
+  ].filter(Boolean).join(" · ") || "Lỗi không xác định";
   if (/bucket not found/i.test(detail)) {
     return `Không tìm thấy Storage bucket “${WAREHOUSE_BUCKET}”. Hãy tạo bucket này trong Supabase rồi thử lại. Chi tiết: ${detail}`;
   }
@@ -179,15 +188,18 @@ function KhoPage() {
     let active = true;
     let saveQueue: Promise<void> = Promise.resolve();
 
-    const replyToFrame = (message: Record<string, unknown>) => {
+    const replyToFrame = (target: Window, targetOrigin: string, message: Record<string, unknown>) => {
       try {
-        iframeRef.current?.contentWindow?.postMessage(message, window.location.origin);
+        target.postMessage(message, targetOrigin);
       } catch (error) {
         setWarehouseError(error instanceof Error ? error.message : "Không thể phản hồi ứng dụng kho.");
       }
     };
 
-    const loadFromSupabase = async (message: Record<string, unknown>) => {
+    const loadFromSupabase = async (
+      message: Record<string, unknown>,
+      reply: (response: Record<string, unknown>) => void,
+    ) => {
       const requestId = typeof message.requestId === "string" ? message.requestId : "";
       try {
         const fallback = await validateIncomingPayload(message);
@@ -200,7 +212,7 @@ function KhoPage() {
         }
         cloudReadyRef.current = true;
         if (active) setWarehouseError("");
-        replyToFrame({ type: "warehouse-load-result", requestId, ok: true, ...payload });
+        reply({ type: "warehouse-load-result", requestId, ok: true, ...payload });
       } catch (error) {
         const isStorageError = Boolean(error && typeof error === "object" && "statusCode" in error);
         const messageText = isStorageError
@@ -208,11 +220,14 @@ function KhoPage() {
           : error instanceof Error ? error.message : storageFailure("tải dữ liệu kho", error);
         cloudReadyRef.current = false;
         if (active) setWarehouseError(messageText);
-        replyToFrame({ type: "warehouse-load-result", requestId, ok: false, error: messageText });
+        reply({ type: "warehouse-load-result", requestId, ok: false, error: messageText });
       }
     };
 
-    const saveToSupabase = (message: Record<string, unknown>) => {
+    const saveToSupabase = (
+      message: Record<string, unknown>,
+      reply: (response: Record<string, unknown>) => void,
+    ) => {
       const requestId = typeof message.requestId === "string" ? message.requestId : "";
       const job = saveQueue.then(async () => {
         try {
@@ -220,7 +235,7 @@ function KhoPage() {
           const payload = await validateIncomingPayload(message);
           const savedPayload = await writeAndVerifyWarehouseJson(payload);
           if (active) setWarehouseError("");
-          replyToFrame({
+          reply({
             type: "warehouse-save-result",
             requestId,
             ok: true,
@@ -232,14 +247,15 @@ function KhoPage() {
             ? error.message
             : storageFailure("lưu dữ liệu kho", error);
           if (active) setWarehouseError(messageText);
-          replyToFrame({ type: "warehouse-save-result", requestId, ok: false, error: messageText });
+          reply({ type: "warehouse-save-result", requestId, ok: false, error: messageText });
         }
       });
       saveQueue = job;
     };
 
     const onMessage = (event: MessageEvent) => {
-      if (event.source !== iframeRef.current?.contentWindow || event.origin !== window.location.origin) return;
+      const frameWindow = iframeRef.current?.contentWindow;
+      if (!frameWindow || event.source !== frameWindow || event.origin !== window.location.origin) return;
       if (!event.data || typeof event.data !== "object") return;
       const message = event.data as Record<string, unknown>;
       if (message.type === "warehouse-sync-status") {
@@ -249,9 +265,25 @@ function KhoPage() {
           setWarehouseError("");
         }
       } else if (message.type === "warehouse-load-request") {
-        void loadFromSupabase(message);
+        if (typeof message.requestId !== "string" || !message.requestId) return;
+        const reply = (response: Record<string, unknown>) => replyToFrame(frameWindow, event.origin, response);
+        reply({
+          type: "warehouse-request-ack",
+          requestId: message.requestId,
+          requestType: message.type,
+          ok: true,
+        });
+        void loadFromSupabase(message, reply);
       } else if (message.type === "warehouse-save-request") {
-        saveToSupabase(message);
+        if (typeof message.requestId !== "string" || !message.requestId) return;
+        const reply = (response: Record<string, unknown>) => replyToFrame(frameWindow, event.origin, response);
+        reply({
+          type: "warehouse-request-ack",
+          requestId: message.requestId,
+          requestType: message.type,
+          ok: true,
+        });
+        saveToSupabase(message, reply);
       }
     };
 

@@ -59,7 +59,13 @@ export function bootstrapWarehouseSync() {
   const disabledState = new WeakMap<HTMLButtonElement | HTMLInputElement, boolean>();
   const pendingRequests = new Map<
     string,
-    { replyType: string; resolve: (data: Record<string, unknown>) => void; reject: (error: Error) => void; timeout: number }
+    {
+      replyType: string;
+      acknowledgmentType: string;
+      resolve: (data: Record<string, unknown>) => void;
+      reject: (error: Error) => void;
+      timeout: number;
+    }
   >();
   const saveWaiters: Array<(saved: boolean) => void> = [];
   let syncStatus: SyncStatus = "syncing";
@@ -150,15 +156,21 @@ export function bootstrapWarehouseSync() {
       const requestId = `warehouse-${Date.now()}-${Math.random().toString(36).slice(2)}`;
       const timeout = window.setTimeout(() => {
         pendingRequests.delete(requestId);
-        reject(new Error("Supabase không phản hồi sau 60 giây. Hãy thử kết nối lại."));
-      }, 60_000);
-      pendingRequests.set(requestId, { replyType, resolve, reject, timeout });
+        reject(new Error("Ứng dụng kho không hoàn tất yêu cầu trong 30 giây. Hãy thử kết nối lại."));
+      }, 30_000);
+      pendingRequests.set(requestId, {
+        replyType,
+        acknowledgmentType: "warehouse-request-ack",
+        resolve,
+        reject,
+        timeout,
+      });
       try {
         window.parent.postMessage({ type, requestId, ...payload }, window.location.origin);
       } catch (error) {
         window.clearTimeout(timeout);
         pendingRequests.delete(requestId);
-        reject(new Error(error instanceof Error ? error.message : "Không thể gửi dữ liệu kho sang ứng dụng."));
+        reject(new Error(error instanceof Error ? error.message : "Không thể gửi gói dữ liệu kho qua postMessage."));
       }
     });
   }
@@ -327,7 +339,24 @@ export function bootstrapWarehouseSync() {
     if (event.source !== window.parent || event.origin !== window.location.origin || !isRecord(event.data)) return;
     if (typeof event.data.requestId !== "string") return;
     const pending = pendingRequests.get(event.data.requestId);
-    if (!pending || event.data.type !== pending.replyType) return;
+    if (!pending) return;
+    if (event.data.type === pending.acknowledgmentType) {
+      if (event.data.ok !== true) {
+        window.clearTimeout(pending.timeout);
+        pendingRequests.delete(event.data.requestId);
+        pending.reject(new Error(typeof event.data.error === "string"
+          ? event.data.error
+          : "Ứng dụng kho không xác nhận đã nhận gói dữ liệu."));
+        return;
+      }
+      window.clearTimeout(pending.timeout);
+      pending.timeout = window.setTimeout(() => {
+        pendingRequests.delete(event.data.requestId as string);
+        pending.reject(new Error("Supabase không hoàn tất xử lý gói dữ liệu trong 30 giây."));
+      }, 30_000);
+      return;
+    }
+    if (event.data.type !== pending.replyType) return;
     window.clearTimeout(pending.timeout);
     pendingRequests.delete(event.data.requestId);
     pending.resolve(event.data);
